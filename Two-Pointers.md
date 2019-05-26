@@ -46,6 +46,7 @@ class Solution {
         if (s == null || s.length() == 0) {
             return 0;
         }
+        // allocate an array to store the chars that we met
         int[] chars = new int[128];
         int res = Integer.MIN_VALUE;
         int right = 0;
