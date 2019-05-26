@@ -14,19 +14,20 @@ class Solution {
         HashMap<Integer, Integer> basket = new HashMap<>();
         int right = 0;
         
-        for (int i = 0; i < tree.length; i ++) {
+        for (int left = 0; left < tree.length; left ++) {
             while (right < tree.length && basket.size() <= 2) {
                 basket.put(tree[right], basket.getOrDefault(tree[right], 0)+1);
                 curCount ++;
                 right ++;
             }
             if (basket.size() > 2) {
-                int count = basket.get(tree[i])-1;
+                // remove left pointer
+                int count = basket.get(tree[left])-1;
                 curCount --;
                 if (count == 0) {
-                    basket.remove(tree[i]);
+                    basket.remove(tree[left]);
                 } else {
-                    basket.put(tree[i], count);
+                    basket.put(tree[left], count);
                 }
             }
             res = Math.max(res, curCount);
@@ -37,11 +38,36 @@ class Solution {
 }
 ```
 ***
+```java
+"Longest Substring Without Repeating Characters"
+class Solution {
+    public int lengthOfLongestSubstring(String s) {
+        
+        if (s == null || s.length() == 0) {
+            return 0;
+        }
+        int[] chars = new int[128];
+        int res = Integer.MIN_VALUE;
+        int right = 0;
+        for (int i = 0; i < s.length(); i ++) {
+            while (right < s.length() && chars[s.charAt(right)] == 0 ) {
+                // recording
+                chars[s.charAt(right)] = 1;
+                right ++;
+            }
+            res = Math.max(res, right-i);
+            chars[s.charAt(i)] = 0;
+        }
+        
+        return res;
+    }
+}
+```
+***
 
 2. **两个pointers从两头往中间走：**
    * Array (n-sum)
 ***
-
 3. **两个pointers控制两个不同的数组或链表：**
    * Merge
    * Example https://leetcode.com/problems/partition-list/
