@@ -2,6 +2,40 @@ Three types of Two Pointer Questions:
 1. **两个pointers从头往后走 (sliding window)：**
    * Linkedlist
    * Array
+   * Examples:
+      1. https://leetcode.com/problems/fruit-into-baskets/submissions/
+      2. https://leetcode.com/problems/longest-substring-without-repeating-characters/
+```java
+"Fruit Basket"
+class Solution {
+    public int totalFruit(int[] tree) {
+        int curCount = 0;
+        int res = 0;
+        HashMap<Integer, Integer> basket = new HashMap<>();
+        int right = 0;
+        
+        for (int i = 0; i < tree.length; i ++) {
+            while (right < tree.length && basket.size() <= 2) {
+                basket.put(tree[right], basket.getOrDefault(tree[right], 0)+1);
+                curCount ++;
+                right ++;
+            }
+            if (basket.size() > 2) {
+                int count = basket.get(tree[i])-1;
+                curCount --;
+                if (count == 0) {
+                    basket.remove(tree[i]);
+                } else {
+                    basket.put(tree[i], count);
+                }
+            }
+            res = Math.max(res, curCount);
+          
+        }
+        return res;
+    }
+}
+```
 ***
 
 2. **两个pointers从两头往中间走：**
