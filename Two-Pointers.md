@@ -66,7 +66,7 @@ class Solution {
 ```
 
 * 注意当题目中有most/at most，primary pointer is right pointer。(you can also use the left as primary but be sure to check the restrictions posed in the question)
-* https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters
+   * https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters
 ```java
 
 class Solution {
