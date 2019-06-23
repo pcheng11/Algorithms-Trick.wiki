@@ -66,9 +66,9 @@ class Solution {
 ```
 
 * 注意当题目中有most/at most，primary pointer is right pointer。(you can also use the left as primary but be sure to check the restrictions posed in the question)
-
+* https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters
 ```java
-https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters
+
 class Solution {
     public int lengthOfLongestSubstringKDistinct(String s, int k) {
         if (s == null || s.length() == 0 || k == 0) {
