@@ -65,9 +65,9 @@ class Solution {
 }
 ```
 
-* 注意当题目中有most/at most，primary pointer is right pointer。
+* 注意当题目中有most/at most，primary pointer is right pointer。(you can also using the left as primary but be sure to check the restrictions posed in the question)
 ```java
-```class Solution {
+class Solution {
     public int lengthOfLongestSubstringKDistinct(String s, int k) {
         if (s == null || s.length() == 0 || k == 0) {
             return 0;
@@ -104,6 +104,40 @@ class Solution {
         return res;
     }
 }
+```
+Alternatively (right pointer as primary
+```java
+class Solution {
+    public int lengthOfLongestSubstringKDistinct(String s, int k) {
+        if (s == null || s.length() == 0 || k == 0) {
+            return 0;
+        }
+
+        char[] source = s.toCharArray();
+        int l = 0;
+        int[] freq = new int[128];
+        int distinct = 0, res = Integer.MIN_VALUE;
+        
+        for (int r = 0; r < source.length; r ++) {
+            freq[source[r]] ++;
+            if (freq[source[r]] == 1) {
+                distinct ++;
+            }
+            while (distinct > k) {
+                if (freq[source[l]] == 1) {
+                    distinct --;
+                }
+                // move left pointer
+            
+                freq[source[l]] --;
+                l ++;
+            }
+            res = Math.max(res, r-l+1);
+        }
+        return res;
+    }
+}
+```
 ***
 
 2. **两个pointers从两头往中间走：**
