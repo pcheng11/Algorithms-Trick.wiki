@@ -64,6 +64,46 @@ class Solution {
     }
 }
 ```
+
+* 注意当题目中有most/at most，primary pointer is right pointer。
+```java
+```class Solution {
+    public int lengthOfLongestSubstringKDistinct(String s, int k) {
+        if (s == null || s.length() == 0 || k == 0) {
+            return 0;
+        }
+
+        char[] source = s.toCharArray();
+        int r = 0;
+        int[] freq = new int[128];
+        int distinct = 0, res = Integer.MIN_VALUE;
+        
+        for (int l = 0; l < source.length; l ++) {
+            while (r < source.length) {
+                freq[source[r]] ++;
+                if (freq[source[r]] == 1) {
+                    distinct ++;
+                }
+                if (distinct <= k) {
+                    res = Math.max(res, r-l+1);
+                    r++;
+                }
+                else {
+                    r++;
+                    break;
+                }
+
+            }
+            if (freq[source[l]] == 1) {
+                distinct --;
+            }
+            // move left pointer
+            
+            freq[source[l]] --;
+        }
+        return res;
+    }
+}
 ***
 
 2. **两个pointers从两头往中间走：**
